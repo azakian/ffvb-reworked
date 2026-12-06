@@ -9,6 +9,7 @@
       Matchs &amp; Classement -
       {{ teamResultResource.value() ? teamResultResource.value()!.pool.label : '' }}
     </h1>
+    <a routerLink="/explorer" class="explorer-link">Explorer les équipes (béta)</a>
   </div>
 
   @if (teamResultResource.isLoading()) {

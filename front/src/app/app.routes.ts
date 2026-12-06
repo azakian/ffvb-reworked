@@ -33,5 +33,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./team-results/results/results.component').then((m) => m.ResultsComponent),
   },
+  {
+    path: 'explorer',
+    loadComponent: () =>
+      import('./team-explorer/team-explorer.component').then((m) => m.TeamExplorerComponent),
+  },
   { path: '**', redirectTo: 'teams' },
 ];

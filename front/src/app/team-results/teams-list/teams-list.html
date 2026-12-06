@@ -1,4 +1,8 @@
 <div class="screen-container">
+  @if (isPhoneDevice()) {
+    <a routerLink="/explorer" class="explorer-link">Explorer les équipes (béta)</a>
+  }
+
   @if (teamsResource.isLoading()) {
     <app-team-list-skeleton />
   } @else if (teamsPresentation(); as presentation) {

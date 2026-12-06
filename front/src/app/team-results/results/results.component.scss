@@ -19,6 +19,17 @@
     font-weight: 700;
     letter-spacing: -0.4px;
   }
+
+  .explorer-link {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
 }
 
 .filters-bar {

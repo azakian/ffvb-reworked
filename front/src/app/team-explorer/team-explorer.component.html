@@ -1,0 +1,101 @@
+<div class="explorer-wrapper">
+  <!-- En-tête stylisé -->
+  <header class="explorer-header">
+    <a routerLink="/teams" class="results-link">← Résultats des équipes</a>
+    <div class="badge-sport">🏐 VOLLEYBALL</div>
+    <h1>Trouver une équipe</h1>
+    <p>Recherchez par nom de club, ville ou poule</p>
+  </header>
+
+  <!-- État de chargement -->
+  @if (teamsExplorerResource.isLoading()) {
+    <div class="skeleton-container">
+      <div class="skeleton-search"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  }
+
+  <!-- Contenu principal -->
+  @if (teamsExplorerResource.value()) {
+    <!-- Barre de recherche sticky sur mobile -->
+    <div class="search-sticky-wrapper">
+      <div class="search-box" [class.has-value]="clue().length > 0">
+        <!-- Icône Loupe SVG -->
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+
+        <input
+          id="teamSearch"
+          type="search"
+          name="clue"
+          placeholder="Ex: Paris, Poule A, AS Cannes..."
+          [(ngModel)]="clue"
+          autocomplete="off"
+        />
+
+        @if (clue()) {
+          <button type="button" class="clear-btn" (click)="clearSearch()" aria-label="Effacer">
+            ✕
+          </button>
+        }
+      </div>
+
+      <div class="results-meta">
+        <span>{{ filteredOptions().length }} équipe(s) trouvée(s)</span>
+      </div>
+    </div>
+
+    <!-- Grille des résultats -->
+    <div class="teams-grid">
+      @for (team of filteredOptions(); track team.id) {
+        <a [href]="team.url" target="_blank" rel="noopener noreferrer">
+          <button type="button" class="team-card">
+            <div class="team-avatar">
+              {{ team.name.slice(0, 2).toUpperCase() }}
+            </div>
+
+            <div class="team-info">
+              <h3 class="team-name">{{ team.name }}</h3>
+              <span class="pool-badge">
+                <span class="dot"></span>
+                {{ team.poolName || 'Poule non définie' }}
+              </span>
+            </div>
+
+            <div class="team-action">
+              <svg
+                class="chevron"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </div>
+          </button>
+        </a>
+      } @empty {
+        <!-- État vide -->
+        <div class="empty-state">
+          <div class="empty-icon">🏐</div>
+          <h3>Aucune équipe trouvée</h3>
+          <p>Essayez avec un autre mot-clé ou vérifiez l'orthographe.</p>
+          <button type="button" class="reset-btn" (click)="clearSearch()">
+            Afficher toutes les équipes
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

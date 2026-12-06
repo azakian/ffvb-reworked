@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, input, model } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { NextGameCardsComponent } from '../component/next-game-cards/next-game-cards.component';
 import { GamesTable } from '../results/component/games/games-table/games-table';
 import { checkTeamName } from '../results/team.utils';
@@ -13,6 +14,7 @@ import { TeamsRepository } from './teams.repository';
   imports: [
     GamesTable,
     NextGameCardsComponent,
+    RouterLink,
     TeamListSkeletonComponent,
     TeamPresentationCardComponent,
   ],
